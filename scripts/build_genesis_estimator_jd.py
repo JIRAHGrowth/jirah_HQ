@@ -34,157 +34,19 @@ from docx.oxml import OxmlElement
 WS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WS / "scripts"))
 from _paths import assert_no_legacy_segment, ACTIVE_CLIENTS  # type: ignore
+from jirah_docx import (  # type: ignore
+    EM, EN, LDQ, RDQ,
+    set_cell_shading, set_cell_borders, add_runs,
+    title, subtitle, section, subsection, body, bullet, make_table,
+    new_genesis_doc, add_page_footer, page_footer,
+)
 
 OUT_DIR = ACTIVE_CLIENTS / "Genesis Systems" / "07 - Deliverables" / "Drafts"
-
-EM = "—"  # em dash
-EN = "–"  # en dash
-LDQ = "“"
-RDQ = "”"
 
 
 # ---------------------------------------------------------------------------
 # Formatting helpers (mirror build_genesis_senior_controls_technologist_jd.py)
 # ---------------------------------------------------------------------------
-
-def set_cell_shading(cell, hex_fill):
-    tc_pr = cell._tc.get_or_add_tcPr()
-    shd = OxmlElement("w:shd")
-    shd.set(qn("w:fill"), hex_fill)
-    tc_pr.append(shd)
-
-
-def set_cell_borders(cell, color="BFBFBF", sz="4"):
-    tc_pr = cell._tc.get_or_add_tcPr()
-    tc_borders = OxmlElement("w:tcBorders")
-    for side in ("top", "left", "bottom", "right"):
-        b = OxmlElement(f"w:{side}")
-        b.set(qn("w:val"), "single")
-        b.set(qn("w:sz"), sz)
-        b.set(qn("w:color"), color)
-        tc_borders.append(b)
-    tc_pr.append(tc_borders)
-
-
-def title(doc, text):
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run(text)
-    r.bold = True
-    r.font.name = "Calibri"
-    r.font.size = Pt(18)
-
-
-def subtitle(doc, text):
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run(text)
-    r.italic = True
-    r.font.name = "Calibri"
-    r.font.size = Pt(11)
-    r.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
-
-
-def section(doc, text):
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(14)
-    p.paragraph_format.space_after = Pt(4)
-    r = p.add_run(text.upper())
-    r.bold = True
-    r.font.name = "Calibri"
-    r.font.size = Pt(12)
-
-
-def subsection(doc, text):
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(8)
-    p.paragraph_format.space_after = Pt(2)
-    r = p.add_run(text)
-    r.bold = True
-    r.font.name = "Calibri"
-    r.font.size = Pt(11)
-
-
-def body(doc, text, justify=True):
-    p = doc.add_paragraph()
-    if justify:
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    _add_runs(p, text)
-
-
-def bullet(doc, text):
-    p = doc.add_paragraph(style="List Bullet")
-    _add_runs(p, text)
-
-
-def _add_runs(paragraph, text):
-    parts = text.split("**")
-    bold_flag = False
-    for chunk in parts:
-        if chunk == "":
-            bold_flag = not bold_flag
-            continue
-        r = paragraph.add_run(chunk)
-        r.font.name = "Calibri"
-        r.font.size = Pt(10.5)
-        r.bold = bold_flag
-        bold_flag = not bold_flag
-
-
-def make_table(doc, headers, rows, col_widths_in=None):
-    table = doc.add_table(rows=1 + len(rows), cols=len(headers))
-    table.autofit = False
-    if col_widths_in:
-        for i, w in enumerate(col_widths_in):
-            for cell in table.columns[i].cells:
-                cell.width = Inches(w)
-
-    hdr_row = table.rows[0]
-    for i, h in enumerate(headers):
-        cell = hdr_row.cells[i]
-        cell.text = ""
-        p = cell.paragraphs[0]
-        r = p.add_run(h)
-        r.bold = True
-        r.font.name = "Calibri"
-        r.font.size = Pt(10)
-        r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
-        set_cell_shading(cell, "1F2937")
-        set_cell_borders(cell, color="1F2937", sz="6")
-        cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
-
-    for ri, row in enumerate(rows):
-        zebra = (ri % 2 == 1)
-        for ci, val in enumerate(row):
-            cell = table.rows[1 + ri].cells[ci]
-            cell.text = ""
-            p = cell.paragraphs[0]
-            _add_runs(p, val)
-            for run in p.runs:
-                run.font.size = Pt(10)
-                run.font.name = "Calibri"
-            if zebra:
-                set_cell_shading(cell, "F4F1EA")
-            set_cell_borders(cell, color="D9D2C4", sz="4")
-            cell.vertical_alignment = WD_ALIGN_VERTICAL.TOP
-
-
-def page_footer(sec):
-    footer_p = sec.footer.paragraphs[0]
-    footer_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    fr = footer_p.add_run("Page ")
-    fr.font.size = Pt(9)
-    fld_begin = OxmlElement("w:fldChar"); fld_begin.set(qn("w:fldCharType"), "begin")
-    instr = OxmlElement("w:instrText"); instr.text = "PAGE"
-    fld_end = OxmlElement("w:fldChar"); fld_end.set(qn("w:fldCharType"), "end")
-    fr2 = footer_p.add_run()
-    fr2._r.append(fld_begin); fr2._r.append(instr); fr2._r.append(fld_end)
-    footer_p.add_run(" of ").font.size = Pt(9)
-    fld_begin2 = OxmlElement("w:fldChar"); fld_begin2.set(qn("w:fldCharType"), "begin")
-    instr2 = OxmlElement("w:instrText"); instr2.text = "NUMPAGES"
-    fld_end2 = OxmlElement("w:fldChar"); fld_end2.set(qn("w:fldCharType"), "end")
-    fr3 = footer_p.add_run()
-    fr3._r.append(fld_begin2); fr3._r.append(instr2); fr3._r.append(fld_end2)
 
 
 # ---------------------------------------------------------------------------
