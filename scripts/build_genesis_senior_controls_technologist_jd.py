@@ -1,11 +1,22 @@
 """
-Build the v1 Senior Controls Technologist JD as a docx, matching the locked
+Build the v2 Senior Controls Technologist JD as a docx, matching the locked
 Genesis template (Calibri, 18pt centered title, 12pt bold all-caps section
 headers, List Bullet style, navy header tables with zebra striping).
 
 Source material:
-  - Tobias-content apex-tier draft (Senior-Programmer-v1.docx) — supersedes
-  - Controls-Technologist.pdf (Genesis source JD) — IC craft content
+  - v1 (posted draft)
+  - Decisions from 2026-07-28 JD Reviews meeting (Lance x Joshua):
+      * Programming / integration is now PRIMARY responsibility;
+        HVAC controls design is SECONDARY oversight
+      * Senior technologist as foreman/lead analogy — oversight + review
+        + some hands-on (not a pure doer, not fully detached)
+      * Reduce bullet count, clarify oversight-vs-execution language
+      * Bench-building: elevate internal staff (Tobias, Mike, Tom) rather
+        than hire "Lance clones"
+      * Two senior specialists per office model (one programming-primary,
+        one HVAC-design-primary) with cross-office collaboration
+      * Reports to Regional Manager initially; regional density triggers
+        eventual Chief Engineer / Technical Lead reporting line
 
 Title convention: Engineer / Technologist / Programmer are synonymous at
 Genesis. "Senior Controls Technologist" is the canonical title for this
@@ -14,7 +25,7 @@ Technologist." The Controls Technologist mid tier is built separately
 (build_genesis_controls_technologist_jd.py).
 
 Output:
-  [Genesis]/07 - Deliverables/Drafts/Senior-Controls-Technologist-v1.docx
+  [Genesis]/07 - Deliverables/Drafts/Senior-Controls-Technologist-v2.docx
 """
 
 from pathlib import Path
@@ -32,7 +43,7 @@ sys.path.insert(0, str(WS / "scripts"))
 from _paths import assert_no_legacy_segment, ACTIVE_CLIENTS  # type: ignore
 
 OUT_DIR = ACTIVE_CLIENTS / "Genesis Systems" / "07 - Deliverables" / "Drafts"
-OUT_PATH = OUT_DIR / "Senior-Controls-Technologist-v1.docx"
+OUT_PATH = OUT_DIR / "Senior-Controls-Technologist-v2.docx"
 assert_no_legacy_segment(OUT_PATH)
 
 EM = "—"
@@ -197,30 +208,36 @@ def build():
 
     # === HEADLINE ===
     title(doc, "SENIOR CONTROLS TECHNOLOGIST")
-    subtitle(doc, "Genesis Building Controls  |  Engineering & Programming Function  |  Cross-Regional Technical Track")
+    subtitle(doc, "Genesis Building Controls  |  Programming & Integration Primary  |  Cross-Regional Technical Track  |  v2")
 
     # === ABOUT THE ROLE ===
     section(doc, "About the Role")
     body(doc,
-         "The Senior Controls Technologist is the technical depth seat at the centre of Genesis Building "
-         "Controls' delivery engine. The role owns the design, programming, integration, and commissioning of "
-         "HVAC control systems on Genesis's most technically complex projects across every region. It is the "
-         "seat that decides how a building behaves once it is handed over, and how cleanly Genesis's controls "
-         "work travels from one project to the next.")
+         "The Senior Controls Technologist is the technical foreman of Genesis Building Controls' engineering "
+         "and programming function " + EM + " a **coordinator and reviewer** first, with enough hands-on work "
+         "to stay grounded in the craft. The role owns programming, integration, and commissioning on Genesis's "
+         "most technically complex projects, and provides oversight of HVAC controls design executed by the "
+         "Controls Technologist bench. The seat decides how a building behaves once it is handed over, and how "
+         "cleanly Genesis's controls work travels from one project to the next.")
+    body(doc,
+         "**Primary emphasis: programming and integration.** **Secondary emphasis: HVAC controls design "
+         "oversight.** The Genesis model envisions two senior specialists per office over time " + EM + " one "
+         "programming/integration-primary (this seat), one HVAC-design-primary " + EM + " with cross-office "
+         "collaboration between senior specialists as the bench matures. This JD is the programming-primary "
+         "profile.")
     body(doc,
          "This is the **apex of Genesis's controls-technologist track**. Controls Technologist and Junior "
          "Controls Technologist seats sit below it " + EM + " defined in their own role descriptions " + EM + " "
-         "and the Senior Controls Technologist is the bench-builder for those tiers as Genesis hires across "
-         "Kelowna, Metro Vancouver, and Alberta.")
+         "and the Senior Controls Technologist is the bench-builder for those tiers. The intent is to **elevate "
+         "capable internal staff** (Tobias, Mike, Tom, and successors) through mentorship and code review, "
+         "rather than to hire external senior clones. External hiring runs where the bench does not yet carry "
+         "the required depth.")
     body(doc,
-         "The role reports to the Regional Manager " + EM + " Okanagan in their capacity as Genesis's current "
-         "cross-regional Technical Lead. As Genesis formalizes the Chief Engineer / Technical Lead seat "
-         "alongside the Alberta launch (target horizon Q2 2027), the reporting line transitions to that seat. "
-         "The evolution is named in the role's design, not held as an open question.")
-    body(doc,
-         "This JD formalizes work that has been carried at Genesis for years. The seat existed in practice "
-         "before it had a name; the elevation gives the function a defined home, an authority profile that "
-         "matches the responsibility, and a bench Genesis can develop technologists into.")
+         "The role reports to the Regional Manager initially, aligning technical leadership to regional office "
+         "structure as Genesis grows. As senior-technologist density increases across offices, and as Genesis "
+         "formalizes the Chief Engineer / Technical Lead seat alongside the Alberta launch (target horizon "
+         "Q2 2027), the reporting line transitions to that cross-regional technical seat. The evolution is "
+         "named in the role's design, not held as an open question.")
 
     # === ABOUT GENESIS BUILDING CONTROLS ===
     section(doc, "About Genesis Building Controls")
@@ -242,120 +259,123 @@ def build():
     # === REPORTING & RELATIONSHIPS ===
     section(doc, "Reporting & Relationships")
     body(doc,
-         "**Reports to:** Regional Manager " + EM + " Okanagan (current cross-regional Technical Lead). "
-         "Transitions to Chief Engineer / Technical Lead upon formalization of that seat (target horizon "
-         "Q2 2027 alongside the Alberta launch).",
+         "**Reports to:** Regional Manager in the incumbent's home region (RM " + EM + " Okanagan, RM " + EM +
+         " Metro Vancouver, or RM " + EM + " Alberta as those seats are filled). Transitions to Chief Engineer / "
+         "Technical Lead upon formalization of that seat (target horizon Q2 2027 alongside the Alberta launch).",
          justify=False)
     body(doc,
-         "**Direct reports:** Controls Technologists and Junior Controls Technologists across all Genesis "
-         "regions. Hiring, onboarding, performance conversations, and bench development for the controls-"
-         "technologist pool sit with this role in partnership with the Technical Lead and the Office Manager.",
+         "**Direct reports:** Controls Technologists and Junior Controls Technologists in the home region, with "
+         "cross-regional peer coordination as the bench grows. Hiring, onboarding, performance conversations, "
+         "and bench development for the regional controls-technologist pool sit with this role in partnership "
+         "with the Regional Manager and the Office Manager.",
          justify=False)
     body(doc,
-         "**Cross-regional functional authority:** The Senior Controls Technologist sets controls design "
-         "standards, programming conventions, sequence-of-operations methodology, code-review discipline, and "
-         "platform selection across all Genesis regions. Technologists in Kelowna, Metro Vancouver, and "
-         "Alberta work to the same standard " + EM + " set, maintained, and continuously raised at this seat.",
+         "**Cross-regional functional authority:** The Senior Controls Technologist seats collectively set "
+         "controls design standards, programming conventions, sequence-of-operations methodology, code-review "
+         "discipline, and platform selection across all Genesis regions. Technologists in Kelowna, Metro "
+         "Vancouver, and Alberta work to the same standard " + EM + " set, maintained, and continuously raised "
+         "through cross-office collaboration among the senior specialists.",
          justify=False)
 
     subsection(doc, "Primary internal partners")
-    bullet(doc, "**Regional Manager " + EM + " Okanagan** " + EM + " direct reporting line; the Senior Controls Technologist is the day-to-day execution of the cross-regional Technical Lead function the RM-Okanagan currently carries.")
-    bullet(doc, "**Regional Manager " + EM + " Metro Vancouver** " + EM + " partners on Vancouver-region project controls priorities, technician scheduling around commissioning windows, and field escalation routing.")
+    bullet(doc, "**Home-region Regional Manager** " + EM + " direct reporting line; day-to-day accountability for controls delivery in the region.")
+    bullet(doc, "**Peer Senior Controls Technologists in other offices** " + EM + " cross-office collaboration on standards, code review, and complex integration challenges. The senior specialists pool expertise without creating additional management layers.")
     bullet(doc, "**Lead Estimator** " + EM + " partners at bid-stage on technically demanding pursuits " + EM + " sequence-of-operations complexity, integration scope, and controls effort that drives bid pricing.")
     bullet(doc, "**Service & Warranty Coordinator** " + EM + " partners on service-side programming, software maintenance agreement renewals, retrofit work, and post-handover code maintenance.")
     bullet(doc, "**Office Manager** " + EM + " partners on controls-team hiring, software license administration, and contract administration for integration partners and tool vendors.")
-    bullet(doc, "**Project Managers (all regions)** " + EM + " day-to-day project delivery; the Senior Controls Technologist supports complex commissioning windows and resolves technical escalations the PMs surface.")
+    bullet(doc, "**Project Managers (home region)** " + EM + " day-to-day project delivery; the Senior Controls Technologist supports complex commissioning windows and resolves technical escalations the PMs surface.")
 
     # === CADENCE & SUPPORT ===
     section(doc, "Cadence & Support Commitments")
     body(doc,
          "The Senior Controls Technologist is the technical anchor of the engineering and programming "
          "function. The commitments to the incumbent are part of the role's design, not optional add-ons:")
-    bullet(doc, "**Weekly 1:1 with the Technical Lead** (currently the Regional Manager " + EM + " Okanagan) " + EM + " 45 minutes, recurring, agenda-driven. Active project controls work, blockers, standards, bench development.")
-    bullet(doc, "**Weekly engineering sync** " + EM + " Technical Lead + Senior Controls Technologist + Controls Technologists " + EM + " structured cadence covering active project programming, sequence-of-operations review, and integration milestones.")
-    bullet(doc, "**Monthly engineering scorecard review** " + EM + " Senior Controls Technologist presents controls-function performance (project on-time / on-spec, commissioning defect rate, bench development) to the Technical Lead and Owner.")
-    bullet(doc, "**Quarterly leadership review** " + EM + " Senior Controls Technologist attends as the engineering & programming voice in the senior operational leadership review (both Regional Managers, Lead Estimator, Office Manager, Senior Controls Technologist, Owner) at Kelowna headquarters.")
-    bullet(doc, "**Standing first question:** " + LDQ + "How can I support you in this role? What do you need from me?" + RDQ + " The Technical Lead asks it of the Senior Controls Technologist; the Senior Controls Technologist asks it of each direct report. This is a Genesis cultural primitive.")
+    bullet(doc, "**Weekly 1:1 with the Regional Manager** " + EM + " 45 minutes, recurring, agenda-driven. Active project controls work, blockers, standards, bench development.")
+    bullet(doc, "**Weekly engineering sync** " + EM + " Senior Controls Technologist + regional Controls Technologists " + EM + " structured cadence covering active project programming, sequence-of-operations review, and integration milestones. Cross-office senior-specialist sync layered in as regional density grows.")
+    bullet(doc, "**Monthly engineering scorecard review** " + EM + " controls-function performance (on-time / on-spec, commissioning defect rate, bench development) presented to the RM and Owner.")
+    bullet(doc, "**Quarterly leadership review** " + EM + " attends as the engineering & programming voice in the senior operational leadership review at Kelowna headquarters.")
+    bullet(doc, "**Standing first question:** " + LDQ + "How can I support you in this role? What do you need from me?" + RDQ + " The RM asks it of the Senior Controls Technologist; the Senior Controls Technologist asks it of each direct report. Genesis cultural primitive.")
 
     # === KEY RESPONSIBILITIES ===
     section(doc, "Key Responsibilities")
+    body(doc,
+         "The role sits at **oversight + review + selective hands-on execution**. The Senior Controls "
+         "Technologist is a technical foreman, not a pure doer and not a fully detached reviewer. Programming "
+         "and integration are the primary craft; HVAC controls design oversight is the secondary lane.")
 
-    subsection(doc, "HVAC Controls Design & Engineering")
-    bullet(doc, "Design and develop HVAC control systems on Genesis's most technically complex projects based on project specifications, building codes, and industry standards.")
-    bullet(doc, "Perform detailed site surveys and assessments to gather the information necessary for system design and implementation.")
-    bullet(doc, "Select appropriate control components, sensors, actuators, and other hardware necessary for system integration.")
-    bullet(doc, "Develop control strategies and sequences of operation to optimize HVAC system performance and energy efficiency.")
-    bullet(doc, "Create control system drawings, schematics, and diagrams using CAD software.")
-    bullet(doc, "Conduct (or oversee) sequence-of-operations review on every flagship project before programming starts " + EM + " catch ambiguities, drawing errors, or consulting-engineer assumptions that would cost field time to discover.")
-
-    subsection(doc, "Programming & Integration")
-    bullet(doc, "Program and configure building automation systems (BAS) and control devices " + EM + " PLCs, DDC controllers, thermostats " + EM + " on Genesis's most complex projects.")
-    bullet(doc, "Own the integration logic between Genesis's controls work and external systems " + EM + " third-party hardware, building management overlays, mechanical and life-safety panels, owner-side dashboards.")
-    bullet(doc, "Stand up the programming on new platforms, controller families, and protocol families as Genesis takes on work that requires them; document the pattern so other technologists can run it next time.")
+    subsection(doc, "Programming & Integration " + EM + " Primary")
+    bullet(doc, "Own programming and integration on Genesis's most technically complex projects " + EM + " BAS platforms, PLCs, DDC controllers, and the integration logic between Genesis controls work and third-party hardware, building-management overlays, mechanical and life-safety panels, and owner-side dashboards.")
+    bullet(doc, "Stand up programming on new platforms, controller families, and protocol families as Genesis takes on work that requires them. Document the pattern so other technologists can run it next time.")
+    bullet(doc, "Run **code review** on programming work issued by Controls Technologist and Junior Controls Technologist seats " + EM + " quality gate and coaching mechanism in one. Code review is the developmental spine of the bench.")
 
     subsection(doc, "Commissioning & Field Liaison")
-    bullet(doc, "Support commissioning windows " + EM + " including on-site presence on tight or high-stakes commissioning days " + EM + " and own programming-side resolution of commissioning issues.")
-    bullet(doc, "Conduct system testing, commissioning, and troubleshooting to ensure proper functionality and performance.")
-    bullet(doc, "Be the senior controls voice on field escalations " + EM + " both as the routing point and as the answer when the question is at the depth this seat carries.")
-    bullet(doc, "**Triage discipline:** routine controls questions route to the Controls Technologist pool; controller-specific issues to the in-region technologist; commissioning-day support to whichever technologist owns the project. The Senior Controls Technologist engages on hard escalations, novel integrations, and cross-regional pattern questions " + EM + " not routine work that belongs elsewhere.")
-    bullet(doc, "Lead post-commissioning defect review on each project " + EM + " feed findings back into the controls standards and the design library.")
-    bullet(doc, "Provide technical support and assistance to field technicians and subcontractors during installation, startup, and maintenance activities.")
+    bullet(doc, "Support commissioning windows on-site on tight or high-stakes days. Own programming-side resolution of commissioning issues.")
+    bullet(doc, "Be the senior controls voice on hard field escalations " + EM + " both routing point and answer when the question is at the depth this seat carries.")
+    bullet(doc, "**Triage discipline:** routine controls questions route to the Controls Technologist pool; controller-specific issues to the in-region technologist; commissioning-day support to whichever technologist owns the project. This seat engages on hard escalations, novel integrations, and cross-regional pattern questions.")
+    bullet(doc, "Lead post-commissioning defect review on each project; feed findings back into the standards and the design library.")
+
+    subsection(doc, "HVAC Controls Design Oversight " + EM + " Secondary")
+    bullet(doc, "Provide **oversight and review** of HVAC controls design produced by Controls Technologist / Junior Controls Technologist seats " + EM + " catch ambiguities, drawing errors, or consulting-engineer assumptions before they cost field time.")
+    bullet(doc, "Conduct sequence-of-operations review on every flagship project before programming starts. Selective hands-on design work where the project's technical demand or a bench-development need calls for it.")
+    bullet(doc, "Guide component selection (control components, sensors, actuators, hardware) at the level of standard-setting, not per-project detailing.")
 
     subsection(doc, "Cross-Regional Standards & Code Quality")
     bullet(doc, "Set and maintain Genesis's controls design and programming standards " + EM + " sequence-of-operations templates, controller programming conventions, BACnet object naming, graphics standards, alarming and trending discipline. Standards travel across regions; an Alberta job runs on the same logic as a Kelowna job.")
-    bullet(doc, "Run code review on programming work issued by Controls Technologist and Junior Controls Technologist seats " + EM + " both as a quality gate and as a coaching mechanism. Code review is the developmental spine of the bench.")
-    bullet(doc, "Maintain the controls library " + EM + " reusable logic blocks, design templates, integration patterns, commissioning checklists " + EM + " so that knowledge compounds across projects instead of being re-derived each time.")
+    bullet(doc, "Maintain the controls library " + EM + " reusable logic blocks, design templates, integration patterns, commissioning checklists " + EM + " so knowledge compounds across projects.")
     bullet(doc, "Lead platform selection and major version upgrade decisions (Niagara N4, controller families, integration middleware). Joint with the Technical Lead and Owner where the choice carries commercial or capital impact.")
 
     subsection(doc, "Bid-Stage Technical Input")
     bullet(doc, "Partner with the Lead Estimator at bid-stage on technically demanding pursuits " + EM + " confirm sequence-of-operations scope, identify controls effort that drives pricing, and name integration unknowns that need to be flagged in the bid.")
-    bullet(doc, "Attend bid-strategy review on pursuits where controls complexity is the principal driver of project margin.")
     bullet(doc, "Provide go / no-go input on pursuits whose controls scope is outside Genesis's current capability, or whose integration risk is misaligned with the firm's bench capacity.")
 
     subsection(doc, "Bench Leadership")
-    bullet(doc, "Lead, coach, and develop the controls-technologist bench " + EM + " Controls Technologists and Junior Controls Technologists " + EM + " across all regions. Set the bar for what controls quality looks like at Genesis and raise the bench to that bar.")
-    bullet(doc, "Own hiring, onboarding, and performance conversations for the controls-technologist function in partnership with the Technical Lead and Office Manager.")
-    bullet(doc, "Run weekly engineering sync as the technical chair " + EM + " structured agenda, blocker review, standards updates, knowledge transfer.")
+    bullet(doc,
+           "**Elevate internal staff systematically** " + EM + " Tobias, Mike, Tom, and successor Controls "
+           "Technologists / Junior Controls Technologists " + EM + " through mentorship, targeted training, and "
+           "code review. The default hiring stance is to grow the bench up, not to recruit external senior "
+           "clones. External senior hires run where the bench does not yet carry the required depth.")
+    bullet(doc, "Own hiring, onboarding, and performance conversations for the regional controls-technologist function in partnership with the Regional Manager and Office Manager.")
+    bullet(doc, "Run the weekly engineering sync as technical chair " + EM + " structured agenda, blocker review, standards updates, knowledge transfer.")
     bullet(doc, "Conduct quarterly 1:1 development conversations with each direct report; formal annual performance review by April 30 each year.")
-    bullet(doc, "Build the bench Genesis needs to scale " + EM + " succession planning for the function as the firm grows toward $10M revenue and the Alberta launch lands.")
 
     # === AUTHORITY MATRIX ===
     section(doc, "Authority Matrix")
     body(doc,
-         "Numerical thresholds are confirmed in the offer letter and calibrated against the engineering & "
-         "programming function's annual budget.")
+         "Escalations route to the home-region Regional Manager (and to the Chief Engineer / Technical Lead "
+         "once that cross-regional seat is formalized). Numerical thresholds are confirmed in the offer letter "
+         "and calibrated against the engineering & programming function's annual budget.")
 
     auth_rows = [
         ["Controls standards, code review, sequence-of-operations methodology",
-         "Full " + EM + " sets the firm standard",
+         "Full " + EM + " sets the firm standard (with peer senior specialists)",
          "None"],
         ["Project controls design and programming approach, controller selection within approved platforms",
          "Full",
-         "Outside approved platforms " + EN + " Technical Lead"],
+         "Outside approved platforms " + EN + " RM"],
         ["Controls library and template changes",
          "Full",
          "None"],
         ["Platform / major version upgrade decisions (Niagara, controller families)",
-         "Joint with Technical Lead",
+         "Joint with RM and peer senior specialists",
          "Capital impact > **$" + "{X}" + "** " + EN + " Owner"],
         ["Software license procurement within approved budget",
          "Up to **$" + "{X}" + "** per single license / per annual contract",
-         "> threshold " + EN + " Technical Lead + Office Manager"],
-        ["Hiring within approved controls headcount (Controls Technologist, Junior Controls Technologist)",
-         "Full",
-         "New roles outside plan " + EN + " Technical Lead + Owner"],
+         "> threshold " + EN + " RM + Office Manager"],
+        ["Hiring within approved regional controls headcount",
+         "Recommend to RM",
+         "New roles outside plan " + EN + " RM + Owner"],
         ["Termination & disciplinary decisions, controls staff",
-         "Joint with Technical Lead and Owner",
-         "All cases consult Technical Lead first"],
+         "Joint with RM and Owner",
+         "All cases consult RM first"],
         ["Bid-stage go / no-go input on controls-driven pursuits",
          "Advisory " + EM + " recommendation to Lead Estimator + Owner",
          "n/a (final call sits with Lead Estimator + Owner)"],
         ["Field escalation resolution within approved scope",
          "Full",
-         "Cross-regional capacity conflict " + EN + " Technical Lead + RM"],
+         "Cross-regional capacity conflict " + EN + " RM"],
         ["External integration partner / contractor engagement",
          "Up to **$" + "{X}" + "** per engagement, within approved budget",
-         "> threshold " + EN + " Technical Lead + Owner"],
+         "> threshold " + EN + " RM + Owner"],
         ["Capital tooling investment beyond approved budget",
          "Owner-owned",
          "All " + EM + " Senior Controls Technologist recommends"],
@@ -390,7 +410,7 @@ def build():
          "leadership rhythm.")
 
     subsection(doc, "First 30 Days")
-    bullet(doc, "Weekly 1:1 with the Technical Lead installed and running.")
+    bullet(doc, "Weekly 1:1 with the RM installed and running.")
     bullet(doc, "Weekly engineering sync agenda formalized " + EM + " recurring, structured, on-calendar.")
     bullet(doc, "Controls standards inventory " + EM + " what is written down today, what lives in heads, what needs to be documented next.")
     bullet(doc, "Initial bench check-in completed with each direct report using the " + LDQ + "How can I support you?" + RDQ + " frame.")
@@ -399,13 +419,13 @@ def build():
     bullet(doc, "First wave of controls standards documented and shared across the bench " + EM + " sequence-of-operations templates, BACnet object naming conventions, alarming and trending discipline.")
     bullet(doc, "Controls library structure stood up " + EM + " reusable logic blocks and design templates indexed and accessible to the bench.")
     bullet(doc, "Code-review cadence installed for Controls Technologist and Junior Controls Technologist work.")
-    bullet(doc, "First monthly engineering scorecard delivered to the Technical Lead and Owner.")
+    bullet(doc, "First monthly engineering scorecard delivered to the RM and Owner.")
 
     subsection(doc, "Days 60" + EN + "90")
     bullet(doc, "First quarterly engineering-function review delivered to the senior operational leadership team.")
-    bullet(doc, "Controls standards adoption rate measured and reported across regions.")
+    bullet(doc, "Controls standards adoption rate measured and reported.")
     bullet(doc, "Controls Technologist / Junior Controls Technologist development plans drafted for each direct report.")
-    bullet(doc, "At least one cross-regional controls decision held by the Senior Controls Technologist in the first 90 days that the Technical Lead or Owner would have stepped into a year ago.")
+    bullet(doc, "At least one cross-office controls decision held by the Senior Controls Technologist in the first 90 days that the RM or Owner would have stepped into a year ago.")
 
     # === COMPENSATION FRAMEWORK ===
     section(doc, "Compensation Framework")
@@ -418,8 +438,8 @@ def build():
 
     # === PERFORMANCE REVIEW ===
     section(doc, "Performance Review & Role Confirmation")
-    bullet(doc, "**30-day check-in** " + EM + " Technical Lead and Senior Controls Technologist review transition deliverables (cadence installed, standards inventory complete, bench check-ins done).")
-    bullet(doc, "**90-day check-in** " + EM + " Technical Lead and Senior Controls Technologist review the full transition arc against milestones; first quarterly engineering review reviewed.")
+    bullet(doc, "**30-day check-in** " + EM + " RM and Senior Controls Technologist review transition deliverables (cadence installed, standards inventory complete, bench check-ins done).")
+    bullet(doc, "**90-day check-in** " + EM + " RM and Senior Controls Technologist review the full transition arc against milestones; first quarterly engineering review reviewed.")
     bullet(doc, "**Six-month role confirmation review** " + EM + " formal review at the end of December. Outcome is one of: role confirmed (default expectation), role confirmed with development plan, role not yet confirmed " + EM + " extended review. This is a fairness mechanism, not a probationary trap. Both parties walk in with prepared input.")
     bullet(doc, "**Annual performance review** " + EM + " every April, against the full Success Metrics scorecard.")
 
