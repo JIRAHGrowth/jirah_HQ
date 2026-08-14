@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Skill Build Briefs — 2026-07-07</title>
+<style>
+  :root {
+    --ink: #14171c;
+    --ink-soft: #3a4048;
+    --muted: #6a7280;
+    --line: #dfe3e8;
+    --line-soft: #eef1f4;
+    --bg: #fafbfc;
+    --card: #ffffff;
+    --accent: #1f3a5f;
+    --accent-soft: #e9eef6;
+    --amber: #a05a00;
+    --amber-soft: #fbf1de;
+    --green: #1f6b3a;
+    --green-soft: #e6f2ea;
+    --red: #8a2020;
+    --red-soft: #f7e5e5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 48px 32px 96px; }
+  header.hero {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  header.hero .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  header.hero .sub {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  section.intro {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+  }
+  section.intro h2 { margin-top: 0; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  section.intro p { margin: 8px 0; color: var(--ink-soft); }
+  nav.toc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+  }
+  nav.toc h2 { margin-top: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  nav.toc ol { margin: 8px 0 0; padding-left: 22px; }
+  nav.toc li { margin: 6px 0; }
+  nav.toc a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  nav.toc a:hover { text-decoration: underline; }
+  nav.toc .tag {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  nav.toc .tag.sub { background: var(--amber-soft); color: var(--amber); }
+  article.brief {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    scroll-margin-top: 24px;
+  }
+  article.brief > header {
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+  article.brief .rank {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  article.brief h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  article.brief .type-chip {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-right: 8px;
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-weight: 600;
+  }
+  article.brief .type-chip.sub { background: var(--amber-soft); color: var(--amber); }
+  article.brief .oneline { color: var(--ink-soft); font-size: 14px; margin-top: 8px; }
+  .field-block { margin: 20px 0; }
+  .field-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .field-body { color: var(--ink); }
+  .field-body ul, .field-body ol { margin: 4px 0 4px 0; padding-left: 22px; }
+  .field-body li { margin: 3px 0; }
+  .field-body p { margin: 4px 0; }
+  code {
+    font: 13px/1.5 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--line-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+  pre {
+    background: var(--line-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    margin: 8px 0;
+  }
+  .callout {
+    background: var(--amber-soft);
+    border-left: 3px solid var(--amber);
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .callout.evidence {
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+  .callout.risk {
+    background: var(--red-soft);
+    border-left-color: var(--red);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .wrap { padding: 24px 20px 64px; }
+    article.brief { padding: 24px 22px; }
+  }
+  section.build-order {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 10px;
+    padding: 32px 36px;
+    margin-top: 40px;
+  }
+  section.build-order h2 { margin-top: 0; font-size: 20px; letter-spacing: -0.005em; }
+  section.build-order .layer {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 10px 0;
+  }
+  section.build-order .layer-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 6px;
+  }
+  section.build-order code {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+  }
+  footer.meta {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Internal — JIRAH Ops Infrastructure</div>
+  <h1>Skill Build Briefs</h1>
+  <div class="sub">Six proposed additions to the JIRAH ops stack &nbsp;·&nbsp; drafted 2026-07-07 &nbsp;·&nbsp; for Joshua's review before build</div>
+</header>
+
+<section class="intro">
+  <h2>Why this doc exists</h2>
+  <p>Between April and July 2026, seventeen one-off Python builder scripts were written to produce Word artifacts for Genesis, Hatch, Amir, and Ron Bierman. Every builder recreated the same three things: docx generation, path resolution, template lookup. Meanwhile the skill library stayed heavy on diagnostic/strategic flow (audit, sprint, discovery) and light on the production flow that actually happens after every meeting.</p>
+  <p>These six briefs address that gap directly. Ordered by leverage, not by build effort. Each is spec-level — enough for Joshua to greenlight, redirect, or kill before the SKILL.md itself is written.</p>
+</section>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1">/jirah-deliverable-render</a> <span class="tag">Skill</span></li>
+    <li><a href="#s2">jirah-consistency-checker</a> <span class="tag sub">Subagent</span></li>
+    <li><a href="#s3">/jirah-post-meeting</a> <span class="tag">Skill</span></li>
+    <li><a href="#s4">/jirah-org-architecture</a> <span class="tag">Skill</span></li>
+    <li><a href="#s5">/jirah-hr-seat-package</a> <span class="tag">Skill</span></li>
+    <li><a href="#s6">/jirah-client-monthly-pack</a> <span class="tag">Skill</span></li>
+    <li><a href="#order">Build order + dependency graph</a></li>
+  </ol>
+</nav>
+
+<!-- ========== 1 ========== -->
+<article class="brief" id="s1">
+  <header>
+    <div class="rank">Brief 01 &nbsp;·&nbsp; Foundation layer</div>
+    <h2>/jirah-deliverable-render</h2>
+    <div><span class="type-chip">Skill</span></div>
+    <div class="oneline">One skill that reads a registered template + fill-payload and emits the Word / HTML file at the correct client path. Retires the "write a new .py per letter" pattern.</div>
+  </header>
+
+  <div class="field-block">
+    <div class="field-label">Problem it solves</div>
+    <div class="field-body">
+      <p>Every new Genesis offer letter, Hatch meeting agenda, or Amir follow-up email currently requires a fresh Python builder. Same docx boilerplate, same path resolution, same template lookup — rewritten 17 times in 3 months.</p>
+      <div class="callout evidence">Evidence: <code>build_genesis_derrick_offer_letter.py</code>, <code>build_hatch_jun_2026_meeting.py</code>, <code>build_ron_bierman_contract.py</code>, <code>build_genesis_controls_technologist_jd.py</code>, and 13 more.</div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Trigger phrases</div>
+    <div class="field-body">
+      <ul>
+        <li>"render the Genesis offer letter for [name]"</li>
+        <li>"build the [client] [artifact type] from [template]"</li>
+        <li>"generate the Word for [template ID]"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Inputs</div>
+      <div class="field-body">
+        <ul>
+          <li>Template ID (from registry)</li>
+          <li>Client name</li>
+          <li>Fill-payload (structured field values)</li>
+          <li>Output format: <code>docx</code> | <code>html</code> | <code>both</code></li>
+          <li>Optional: revision number</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Outputs</div>
+      <div class="field-body">
+        <ul>
+          <li>Rendered file at correct client-folder path</li>
+          <li>HTML auto-opens in Chrome (per memory)</li>
+          <li>Path + one-line summary returned to caller</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Workflow</div>
+    <div class="field-body">
+      <ol>
+        <li>Read template registry to find template file + required fields</li>
+        <li>Validate all required fields present in fill-payload</li>
+        <li>Load template (docx-template or HTML skeleton)</li>
+        <li>Render fields — preserve locked style per client (Genesis: plain Word, no gold/Garamond)</li>
+        <li>Resolve output path via <code>scripts/_paths.py</code>; assert no legacy <code>NEW - JIRAH MASTER</code> segment</li>
+        <li>Pass rendered file through <code>jirah-consistency-checker</code> subagent</li>
+        <li>Write file; auto-open HTML in Chrome</li>
+        <li>Return path + summary</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Dependencies</div>
+      <div class="field-body">
+        <ul>
+          <li>New: template registry (<code>04 - Deliverable Templates/registry.yaml</code>)</li>
+          <li>Existing: <code>scripts/_paths.py</code></li>
+          <li>New: <code>jirah-consistency-checker</code> subagent (Brief 02)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Out of scope</div>
+      <div class="field-body">
+        <ul>
+          <li>Authoring net-new templates (separate workflow)</li>
+          <li>Multi-artifact packages (Brief 05)</li>
+          <li>Deciding what to write — the skill only fills</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Success criteria</div>
+    <div class="field-body">
+      <ul>
+        <li>One prompt replaces one .py builder</li>
+        <li>Zero placeholder residue (enforced by consistency-checker)</li>
+        <li>Correct client-folder path 100% of the time</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Open questions</div>
+    <div class="field-body">
+      <div class="callout risk">Template registry needs seeding. One-time cost — probably a half-day to catalog Genesis + Hatch existing templates.</div>
+      <div class="callout risk">Parametric variants: does the offer letter template take a comp-band parameter, or do we register one template per band?</div>
+    </div>
+  </div>
+</article>
+
+<!-- ========== 2 ========== -->
+<article class="brief" id="s2">
+  <header>
+    <div class="rank">Brief 02 &nbsp;·&nbsp; Foundation layer</div>
+    <h2>jirah-consistency-checker</h2>
+    <div><span class="type-chip sub">Subagent</span></div>
+    <div class="oneline">Small, fast subagent called by other skills to catch canonical-name errors, placeholder residue, date drift, and mode-style drift before anything ships to Joshua's inbox.</div>
+  </header>
+
+  <div class="field-block">
+    <div class="field-label">Problem it solves</div>
+    <div class="field-body">
+      <p>Fireflies transcribes "Derrick" as "Derek" and "Marc" as "Mark." Placeholder residue like <code>[Last Name]</code> occasionally survives to finished-looking drafts. Date drift across a batch of related deliverables (JD + Position Agreement + Offer Letter) is currently caught only when Joshua re-reads before send. Every batch of related artifacts is a chance for one of these to slip through.</p>
+      <div class="callout evidence">Evidence: memory entries <code>project_genesis_canonical_names</code> and <code>feedback_no_placeholders_in_deliverables</code>.</div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Called by</div>
+    <div class="field-body">
+      <ul>
+        <li><code>/jirah-deliverable-render</code> — pre-write check</li>
+        <li><code>/jirah-report-review</code> — pre-send check</li>
+        <li><code>/jirah-hr-seat-package</code> — batch check across JD + Agreement + Offer Letter</li>
+        <li><code>/jirah-post-meeting</code> — before summary artifact ships</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Inputs</div>
+      <div class="field-body">
+        <ul>
+          <li>File path(s) — one file or a batch</li>
+          <li>Client name (loads canonical-names list)</li>
+          <li>Expected mode (A or B) if applicable</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Outputs</div>
+      <div class="field-body">
+        <ul>
+          <li>Structured findings per file</li>
+          <li>Severity: <code>block</code> / <code>warn</code> / <code>info</code></li>
+          <li>Line-referenced, actionable fix per finding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">What it scans for</div>
+    <div class="field-body">
+      <ol>
+        <li>Non-canonical name spellings (Derek → flag: should be Derrick)</li>
+        <li>Date inconsistencies across the batch</li>
+        <li>Placeholder residue: <code>[Last Name]</code>, <code>[Date]</code>, <code>[X]</code>, <code>TODO</code>, <code>TBD</code></li>
+        <li>Template-mode drift (Mode A element in a Mode B doc, or vice versa)</li>
+        <li>Client-specific style deviations (Genesis: gold accents, Garamond, callout boxes)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Dependencies</div>
+      <div class="field-body">
+        <ul>
+          <li>New: <code>context/canonical-names.yaml</code> keyed by client</li>
+          <li>Existing: <code>context/jirah-visuals.md</code> for mode rules</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Out of scope</div>
+      <div class="field-body">
+        <ul>
+          <li>Judging voice, argument, content quality</li>
+          <li>Auto-fixing — returns findings, doesn't rewrite</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Success criteria</div>
+    <div class="field-body">
+      <ul>
+        <li>100% catch rate on names in the canonical list</li>
+        <li>100% catch rate on bracketed placeholders</li>
+        <li>Under 5 seconds per file</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Open questions</div>
+    <div class="field-body">
+      <div class="callout risk">Where does the canonical-names list live and how is it maintained? Options: extracted from per-client <code>00 - Profile.md</code> frontmatter, or manually maintained in a central YAML. Recommend the YAML — Profile.md drift risk is high.</div>
+    </div>
+  </div>
+</article>
+
+<!-- ========== 3 ========== -->
+<article class="brief" id="s3">
+  <header>
+    <div class="rank">Brief 03 &nbsp;·&nbsp; Workflow layer</div>
+    <h2>/jirah-post-meeting</h2>
+    <div><span class="type-chip">Skill</span></div>
+    <div class="oneline">Fireflies transcript in → post-meeting summary artifact + a list of proposed downstream renders that Joshua approves individually. Directly hits the "faster after meetings" goal.</div>
+  </header>
+
+  <div class="field-block">
+    <div class="field-label">Problem it solves</div>
+    <div class="field-body">
+      <p>Post-meeting artifact production is ad-hoc today. Transcript arrives → Joshua manually decides what needs to be built → writes or asks for each individually. No workflow chains "meeting happened" to "here are the specific artifacts that come out of it."</p>
+      <div class="callout evidence">Evidence: <code>build_amir_follow_up_email_drafts.py</code>, <code>build_hatch_jun_2026_meeting.py</code>, <code>build_genesis_june9_announcement.py</code> — all "we just had a meeting and now we need these outputs."</div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Trigger phrases</div>
+    <div class="field-body">
+      <ul>
+        <li>"post-meeting for [client] from [Fireflies URL/ID]"</li>
+        <li>"process the [meeting] outputs"</li>
+        <li>"what came out of [meeting] and what do we need to produce"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Inputs</div>
+      <div class="field-body">
+        <ul>
+          <li>Fireflies transcript ID or URL</li>
+          <li>Client name (auto-inferred from transcript metadata when possible)</li>
+          <li>Optional: meeting purpose tag — discovery / sprint session / retainer working session / kickoff</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Outputs</div>
+      <div class="field-body">
+        <ul>
+          <li>Post-meeting summary artifact (Mode A or Mode B)</li>
+          <li>Action items with owner + deadline (canonicalized names)</li>
+          <li>Proposed downstream render list for Joshua approval</li>
+          <li>Comms Log entry appended</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Workflow</div>
+    <div class="field-body">
+      <ol>
+        <li>Fetch transcript via Fireflies MCP</li>
+        <li>Delegate to <code>jirah-transcript-analyzer</code> subagent (existing) for signal extraction</li>
+        <li>Extract action items — apply canonical name map (Derrick / Lance / Marc — never let Fireflies transcription leak through)</li>
+        <li>Draft summary artifact: Mode A if internal/Jirah-driven, Mode B if co-branded/client-driven</li>
+        <li>Propose downstream renders — a list of specific <code>/jirah-deliverable-render</code> calls Joshua could fire (e.g. "offer letter for X," "next-session agenda," "follow-up email to Y")</li>
+        <li><strong>Do not auto-fire the renders.</strong> Joshua approves each per the joshua-final-filter memory</li>
+        <li>On approval, render summary via <code>/jirah-deliverable-render</code></li>
+        <li>Append to client's <code>02 - Comms Log.md</code></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Dependencies</div>
+      <div class="field-body">
+        <ul>
+          <li>Fireflies MCP tools (available)</li>
+          <li>Existing: <code>jirah-transcript-analyzer</code> subagent</li>
+          <li>New: <code>/jirah-deliverable-render</code> (Brief 01)</li>
+          <li>Canonical names registry</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Out of scope</div>
+      <div class="field-body">
+        <ul>
+          <li>Firing downstream renders without explicit approval</li>
+          <li>Drafting third-party comms without explicit request</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Success criteria</div>
+    <div class="field-body">
+      <ul>
+        <li>5-minute turnaround from "here's the transcript" to "here's the summary + proposed renders"</li>
+        <li>Zero name-transcription errors reach final artifacts</li>
+        <li>Action items are register-row-aligned (feeds <code>/jirah-weekly-tracker</code>)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Open questions</div>
+    <div class="field-body">
+      <div class="callout risk">Overlap with <code>/jirah-meeting-notes</code>: this supersedes it for client-facing meetings, or coexist? Recommend coexist — <code>/jirah-meeting-notes</code> for internal Jirah sessions, this skill for client-facing.</div>
+      <div class="callout risk">Fallback when there's no Fireflies transcript (bad recording, missed capture): does the skill accept manual notes input?</div>
+    </div>
+  </div>
+</article>
+
+<!-- ========== 4 ========== -->
+<article class="brief" id="s4">
+  <header>
+    <div class="rank">Brief 04 &nbsp;·&nbsp; Workflow layer</div>
+    <h2>/jirah-org-architecture</h2>
+    <div><span class="type-chip">Skill</span></div>
+    <div class="oneline">The missing upstream skill for HR engagements. Produces the org chart + accountability map + RACI + SOP-to-seat map that JDs are then written against.</div>
+  </header>
+
+  <div class="field-block">
+    <div class="field-label">Problem it solves</div>
+    <div class="field-body">
+      <p>The architecture-before-artifacts memory says multi-seat HR engagements need org chart + accountability map + RACI + SOP-to-seat map <em>before</em> individual JDs. Nothing in the skill library produces this. Genesis effectively skipped it and later surfaced missing pool-manager seats (the Engineering Manager gap).</p>
+      <div class="callout evidence">Evidence: <code>feedback_architecture_before_artifacts</code> memory, plus 5+ Genesis JDs written without an anchor architecture doc.</div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Trigger phrases</div>
+    <div class="field-body">
+      <ul>
+        <li>"build org architecture for [client]"</li>
+        <li>"map the accountability structure for [client]"</li>
+        <li>"org chart + RACI for [engagement]"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Inputs</div>
+      <div class="field-body">
+        <ul>
+          <li>Client name</li>
+          <li>Current org state (from client interviews, existing docs, or Fireflies transcripts)</li>
+          <li>Target-state hints (owner's stated intent — growth, restructuring, hiring)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Outputs (four linked artifacts)</div>
+      <div class="field-body">
+        <ul>
+          <li>Org chart — visual hierarchy</li>
+          <li>Accountability map — function → owner-seat</li>
+          <li>RACI matrix — major processes × seats</li>
+          <li>SOP-to-seat map — each SOP → owning seat</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Workflow</div>
+    <div class="field-body">
+      <ol>
+        <li>Read client's Discovery + Discussion Doc for context</li>
+        <li>Read prior team interviews and Fireflies transcripts</li>
+        <li>Extract current seats + reports-to relationships</li>
+        <li>Identify accountability owner for each of the 5 major functions (or client-specific set)</li>
+        <li>Produce the four linked artifacts (Mode A)</li>
+        <li>Flag pool-manager gaps ("3 controls techs but no controls-tech manager seat")</li>
+        <li>Render via <code>/jirah-deliverable-render</code>, file to <code>07 - Deliverables/Final/</code> once approved</li>
+        <li>Register as anchor doc — all future JDs cross-check against it</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Dependencies</div>
+      <div class="field-body">
+        <ul>
+          <li>Client Discussion Doc + interview transcripts</li>
+          <li><code>/jirah-deliverable-render</code> for output</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Out of scope</div>
+      <div class="field-body">
+        <ul>
+          <li>Comp banding</li>
+          <li>Individual JDs (Brief 05)</li>
+          <li>Change management / rollout plan (sprint output)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Success criteria</div>
+    <div class="field-body">
+      <ul>
+        <li>Anchor doc that <code>/jirah-hr-seat-package</code> reads to validate every new JD</li>
+        <li>Surfaces missing seats before "we needed to hire this 6 months ago"</li>
+        <li>Version-bumps on each org change (not overwrites)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Open questions</div>
+    <div class="field-body">
+      <div class="callout risk">Staying current as the org evolves — version-bump on each change, or an explicit <code>/jirah-org-architecture --update</code> mode?</div>
+      <div class="callout risk">Overlap with EOS Accountability Chart if client is already using EOS — build to their frame or override?</div>
+    </div>
+  </div>
+</article>
+
+<!-- ========== 5 ========== -->
+<article class="brief" id="s5">
+  <header>
+    <div class="rank">Brief 05 &nbsp;·&nbsp; Client-shaped layer</div>
+    <h2>/jirah-hr-seat-package</h2>
+    <div><span class="type-chip">Skill</span></div>
+    <div class="oneline">Produces the JD + Position Agreement (+ Offer Letter when hiring) trio from locked client templates, cross-checked against the org architecture doc. Highest-volume repeat pattern in the last 3 months.</div>
+  </header>
+
+  <div class="field-block">
+    <div class="field-label">Problem it solves</div>
+    <div class="field-body">
+      <p>Every Genesis hire needs 3 separate .py builders written today. Per the jd-vs-accountability-separate memory, JD and Position Agreement are always paired. This skill produces the trio consistently from locked templates.</p>
+      <div class="callout evidence">Evidence: Derrick, RM v2, Estimator, Controls Technologist, Senior Controls Technologist — 5+ seat packages, all bespoke.</div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Trigger phrases</div>
+    <div class="field-body">
+      <ul>
+        <li>"seat package for [role] at [client]"</li>
+        <li>"JD + Position Agreement for [role]"</li>
+        <li>"build the hire package for [name] into [role]"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Inputs</div>
+      <div class="field-body">
+        <ul>
+          <li>Client name</li>
+          <li>Role title</li>
+          <li>Reports-to seat (must exist in org architecture)</li>
+          <li>Comp band / offer details (if offer letter is included)</li>
+          <li>Candidate name (for offer step; blank for pool-building)</li>
+          <li>Package scope: <code>jd-only</code> | <code>jd+agreement</code> | <code>full-package</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Outputs</div>
+      <div class="field-body">
+        <ul>
+          <li>JD — posting-ready, candidate-facing</li>
+          <li>Position Agreement — EOS-style (5 Roles, GWC, Scorecard, Authority, Competencies)</li>
+          <li>Offer Letter (when full-package)</li>
+          <li>Filed to <code>07 - Deliverables/Drafts/</code> with numbered version</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Workflow</div>
+    <div class="field-body">
+      <ol>
+        <li>Read client's org architecture doc (from Brief 04) — validate the role exists in the architecture</li>
+        <li>If role not in architecture, <strong>halt and flag</strong> — architecture-before-artifacts memory</li>
+        <li>Read client's locked template set (Genesis: <code>04 - Deliverable Templates/Genesis/</code>)</li>
+        <li>Draft JD from template — posting-ready</li>
+        <li>Draft Position Agreement — EOS-style structure</li>
+        <li>If full-package: draft Offer Letter with comp band</li>
+        <li>Pass batch to <code>jirah-consistency-checker</code> — verify consistent role title, reports-to, dates, canonical names across all three</li>
+        <li>Render via <code>/jirah-deliverable-render</code></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Dependencies</div>
+      <div class="field-body">
+        <ul>
+          <li><code>/jirah-org-architecture</code> (Brief 04)</li>
+          <li><code>/jirah-deliverable-render</code> (Brief 01)</li>
+          <li><code>jirah-consistency-checker</code> (Brief 02)</li>
+          <li>Client-specific templates (Genesis already locked)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Out of scope</div>
+      <div class="field-body">
+        <ul>
+          <li>Compensation strategy / benchmarking (Joshua judgment)</li>
+          <li>Interview process design</li>
+          <li>Candidate sourcing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Success criteria</div>
+    <div class="field-body">
+      <ul>
+        <li>Full-package seat rollout: prompt → 3 aligned drafts under 10 min</li>
+        <li>Zero drift between JD and Position Agreement on role title, reports-to, KPIs</li>
+        <li>Plain Word styling maintained per Genesis memory</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Open questions</div>
+    <div class="field-body">
+      <div class="callout risk">Standardize Position Agreement structure across all clients or keep client-specific?</div>
+      <div class="callout risk">When the client asks for a role that doesn't cleanly slot into their org architecture — halt, or produce a "provisional" package?</div>
+    </div>
+  </div>
+</article>
+
+<!-- ========== 6 ========== -->
+<article class="brief" id="s6">
+  <header>
+    <div class="rank">Brief 06 &nbsp;·&nbsp; Client-shaped layer &nbsp;·&nbsp; Deferred</div>
+    <h2>/jirah-client-monthly-pack</h2>
+    <div><span class="type-chip">Skill</span></div>
+    <div class="oneline">Recurring monthly cadence bundler for retainer clients (Hatch, Genesis). Builds the full month's set in one prompt. Best built last — needs 2-3 months of pattern to codify accurately.</div>
+  </header>
+
+  <div class="field-block">
+    <div class="field-label">Problem it solves</div>
+    <div class="field-body">
+      <p>Monthly recurring deliverables (Hatch monthly meeting, Genesis RM report cycle, retainer letters) are currently rebuilt from scratch each month. Second Hatch builder in a year suggests this is only going to grow.</p>
+      <div class="callout evidence">Evidence: <code>build_hatch_jun_2026_meeting.py</code>; Genesis retainer cadence.</div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Trigger phrases</div>
+    <div class="field-body">
+      <ul>
+        <li>"monthly pack for [client] for [month]"</li>
+        <li>"build [client]'s [month] retainer bundle"</li>
+        <li>"Genesis July pack"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Inputs</div>
+      <div class="field-body">
+        <ul>
+          <li>Client name</li>
+          <li>Target month (defaults to next-open cycle)</li>
+          <li>Optional skip-list (if a component is manually deferred)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Outputs</div>
+      <div class="field-body">
+        <ul>
+          <li>Full monthly deliverable set filed to <code>08 - Monthly Retainer/YYYY-MM/</code></li>
+          <li>One-line summary per artifact</li>
+          <li>Open questions surfaced for Joshua review</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Workflow</div>
+    <div class="field-body">
+      <ol>
+        <li>Read client's engagement plan to identify recurring components for the cycle</li>
+        <li>For each component:
+          <ul>
+            <li>Meeting agenda — pull carry-forward items from prior month's tracker, slot into agenda template</li>
+            <li>Retainer letter — fill from template</li>
+            <li>KPI check-in — pull latest metrics, auto-flag drift</li>
+          </ul>
+        </li>
+        <li>Batch pass through <code>jirah-consistency-checker</code></li>
+        <li>Render each via <code>/jirah-deliverable-render</code></li>
+        <li>File all to <code>08 - Monthly Retainer/YYYY-MM/</code></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field-block">
+      <div class="field-label">Dependencies</div>
+      <div class="field-body">
+        <ul>
+          <li>Per-client <code>01 - Engagement Plan.md</code></li>
+          <li><code>/jirah-deliverable-render</code> (Brief 01)</li>
+          <li><code>jirah-consistency-checker</code> (Brief 02)</li>
+          <li>Prior month's tracker for carry-forward</li>
+        </ul>
+      </div>
+    </div>
+    <div class="field-block">
+      <div class="field-label">Out of scope</div>
+      <div class="field-body">
+        <ul>
+          <li>One-off custom deliverables (those go through Brief 01 individually)</li>
+          <li>Reactive within-month artifacts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Success criteria</div>
+    <div class="field-body">
+      <ul>
+        <li>Full monthly pack in one prompt</li>
+        <li>Carry-forward items never dropped</li>
+        <li>Consistent filing structure month-over-month</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="field-block">
+    <div class="field-label">Open questions</div>
+    <div class="field-body">
+      <div class="callout risk">Only worth building once we have 2-3 months of Hatch + Genesis recurring pattern to codify — flagged last in build order for that reason.</div>
+      <div class="callout risk">Key the recurring set off engagement plan frontmatter or a separate schedule doc?</div>
+    </div>
+  </div>
+</article>
+
+<!-- ========== BUILD ORDER ========== -->
+<section class="build-order" id="order">
+  <h2>Recommended build order</h2>
+  <p style="opacity: 0.85; margin-top: 0;">Each layer unlocks the next. Layer 1 pays back immediately; Layer 3 waits for the layers beneath to prove out.</p>
+
+  <div class="layer">
+    <div class="layer-label">Layer 1 — Foundation</div>
+    <div><code>/jirah-deliverable-render</code> &nbsp;+&nbsp; <code>jirah-consistency-checker</code></div>
+    <div style="opacity: 0.75; margin-top: 6px; font-size: 13px;">Everything else depends on these two. Build them together.</div>
+  </div>
+
+  <div class="layer">
+    <div class="layer-label">Layer 2 — Workflow</div>
+    <div><code>/jirah-post-meeting</code> &nbsp;+&nbsp; <code>/jirah-org-architecture</code></div>
+    <div style="opacity: 0.75; margin-top: 6px; font-size: 13px;">Independent of each other. Post-meeting hits speed goal; org-architecture unlocks Layer 3.</div>
+  </div>
+
+  <div class="layer">
+    <div class="layer-label">Layer 3 — Client-shaped</div>
+    <div><code>/jirah-hr-seat-package</code> &nbsp;→&nbsp; <code>/jirah-client-monthly-pack</code></div>
+    <div style="opacity: 0.75; margin-top: 6px; font-size: 13px;">HR seat package first (Genesis unblocks); monthly pack last (needs cadence data to codify).</div>
+  </div>
+
+  <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); opacity: 0.8; font-size: 13px;">
+    Cross-cutting prerequisite: seed the template registry (<code>04 - Deliverable Templates/registry.yaml</code>) with existing Genesis + Hatch templates. Estimated half-day one-time cost — happens as part of Brief 01 build.
+  </div>
+</section>
+
+<footer class="meta">
+  Prepared for Joshua's review · JIRAH Growth Partners · 2026-07-07
+</footer>
+
+</div>
+</body>
+</html>
