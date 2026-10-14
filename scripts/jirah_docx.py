@@ -27,11 +27,14 @@ Usage:
 Inline **bold** markers are honoured by body(), bullet(), and table cells.
 """
 
+from pathlib import Path
+
 from docx import Document
+from docx.oxml import parse_xml
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_ALIGN_VERTICAL
-from docx.oxml.ns import qn
+from docx.oxml.ns import qn, nsdecls
 from docx.oxml import OxmlElement
 
 
@@ -217,6 +220,109 @@ def add_page_footer(sec):
 
 # Back-compat alias for scripts that called the shorter name.
 page_footer = add_page_footer
+
+
+# ---------------- Genesis footer (page number bottom-left + logo) ----------
+
+GENESIS_LOGO = Path(__file__).resolve().parent / "assets" / "genesis-logo.png"
+
+# Anchored, behind-text logo at the right edge of the footer. Geometry matches
+# the Genesis originals: 0.85" square, ~5.83" from the left margin.
+_LOGO_ANCHOR = (
+    '<w:r><w:rPr><w:noProof/></w:rPr><w:drawing>'
+    '<wp:anchor distT="0" distB="0" distL="114300" distR="114300"'
+    ' simplePos="0" relativeHeight="251659264" behindDoc="1" locked="0"'
+    ' layoutInCell="1" allowOverlap="1">'
+    '<wp:simplePos x="0" y="0"/>'
+    '<wp:positionH relativeFrom="margin"><wp:posOffset>5334000</wp:posOffset>'
+    '</wp:positionH>'
+    '<wp:positionV relativeFrom="paragraph"><wp:posOffset>5715</wp:posOffset>'
+    '</wp:positionV>'
+    '<wp:extent cx="777240" cy="777240"/>'
+    '<wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>'
+    '<wp:docPr id="1" name="Picture 1"/>'
+    '<wp:cNvGraphicFramePr>'
+    '<a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+    '<a:graphic><a:graphicData'
+    ' uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+    '<pic:pic><pic:nvPicPr>'
+    '<pic:cNvPr id="0" name="genesis-logo.png"/><pic:cNvPicPr/>'
+    '</pic:nvPicPr>'
+    '<pic:blipFill><a:blip r:embed="%s"/>'
+    '<a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+    '<pic:spPr><a:xfrm><a:off x="0" y="0"/>'
+    '<a:ext cx="777240" cy="777240"/></a:xfrm>'
+    '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+    '</pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>'
+)
+
+
+def _field(instr, shown):
+    """A Word field code run group, e.g. PAGE or NUMPAGES."""
+    return (
+        '<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+        '<w:r><w:instrText>%s</w:instrText></w:r>'
+        '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+        '<w:r><w:rPr><w:noProof/><w:sz w:val="18"/></w:rPr><w:t>%s</w:t></w:r>'
+        '<w:r><w:fldChar w:fldCharType="end"/></w:r>' % (instr, shown)
+    )
+
+
+def genesis_footer(section, logo=True):
+    """Rebuild a section's footer: "Page X of Y" bottom-LEFT, logo bottom-right.
+
+    Replaces the footer's entire content, so it is safe to call on a document
+    whose footer already holds a page number, a logo, or both. Exactly one
+    page-number construct survives. The header is not touched.
+    """
+    footer = section.footer
+    footer.is_linked_to_previous = False
+
+    rid = None
+    if logo and GENESIS_LOGO.exists():
+        rid, _ = footer.part.get_or_add_image(str(GENESIS_LOGO))
+
+    txt = '<w:r><w:rPr><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">'
+    xml = (
+        '<w:p %s>'
+        '<w:pPr><w:pStyle w:val="Footer"/><w:jc w:val="left"/></w:pPr>'
+        '%s'
+        '%sPage </w:t></w:r>'
+        '%s'
+        '%s of </w:t></w:r>'
+        '%s'
+        '</w:p>'
+    ) % (
+        nsdecls("w", "wp", "a", "pic", "r"),
+        (_LOGO_ANCHOR % rid) if rid else "",
+        txt, _field("PAGE", "1"),
+        txt, _field("NUMPAGES", "1"),
+    )
+
+    new_p = parse_xml(xml)
+    ftr = footer._element
+    for child in list(ftr):
+        ftr.remove(child)
+    ftr.append(new_p)
+
+    # First-page and even-page footers inherit, so no second page number can
+    # render from a stray part.
+    section.different_first_page_header_footer = False
+    for part in (section.first_page_footer, section.even_page_footer):
+        part.is_linked_to_previous = True
+
+    return new_p
+
+
+def force_field_update(doc):
+    """Ask Word to recalculate fields on open, so "Page X of Y" is never stale."""
+    settings = doc.settings.element
+    tag = qn("w:updateFields")
+    existing = settings.find(tag)
+    if existing is None:
+        existing = OxmlElement("w:updateFields")
+        settings.append(existing)
+    existing.set(qn("w:val"), "true")
 
 
 def new_genesis_doc(footer=True):

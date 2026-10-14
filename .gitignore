@@ -33,6 +33,7 @@ npm-debug.log*
 
 # Personal (non-JIRAH) work — stays local, never pushed to the shared repo
 scripts/build_dogooders_*.py
+scripts/build_jm_*.py
 
 # Python bytecode cache
 __pycache__/
