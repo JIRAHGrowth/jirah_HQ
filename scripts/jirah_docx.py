@@ -52,6 +52,13 @@ FONT = "Calibri"
 BODY_PT = 10.5
 TABLE_PT = 10.0
 
+# Distance from the bottom page edge to the footer, whenever the Genesis logo
+# footer is used. Word defaults to 0.5", which is too tight for the 0.85"
+# anchored logo. All three signed Genesis exemplars sit at 1". Applied by
+# genesis_footer(); add_page_footer() leaves Word's default alone, since a
+# text-only footer does not need the room.
+FOOTER_DISTANCE = Inches(1.0)
+
 INK = "1F2937"          # table header fill / header borders
 ZEBRA = "F4F1EA"        # alternating row fill
 RULE = "D9D2C4"         # body cell borders
@@ -274,9 +281,18 @@ def genesis_footer(section, logo=True):
     Replaces the footer's entire content, so it is safe to call on a document
     whose footer already holds a page number, a logo, or both. Exactly one
     page-number construct survives. The header is not touched.
+
+    Sets footer_distance to 1" — see FOOTER_DISTANCE below. Do not remove it;
+    Joshua was correcting this by hand on every generated Genesis document.
     """
     footer = section.footer
     footer.is_linked_to_previous = False
+
+    # The anchored logo is 0.85" square. At Word's default 0.5" footer distance
+    # it crowds the page edge and the page number, which is why every generated
+    # document needed a manual fix. 1" is the value carried by all three signed
+    # exemplars, the RM-Metro-Vancouver reference included.
+    section.footer_distance = FOOTER_DISTANCE
 
     rid = None
     if logo and GENESIS_LOGO.exists():

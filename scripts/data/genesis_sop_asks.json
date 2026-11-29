@@ -1,0 +1,193 @@
+{
+  "_about": "Conversational phrasing for each open question in the Genesis Operations Library, keyed by docId and question number as listed by `build_genesis_sop.py questions`. Applied to the sources with `build_genesis_sop.py apply-asks`. Written 2026-11-25 in the voice a person would use across a table; the terse August wording stays in the source as the reference line.",
+  "GC-DOC-AUTH-001": [
+    {"n": 1, "ask": "When Derrick or Lance look over a purchase order before it goes out, where should that start to apply? We have heard both five thousand and ten thousand. Which number are you comfortable putting in writing?"},
+    {"n": 2, "ask": "Once these limits are settled, how would you like new people to learn them, and how do you want them to show up when someone's performance is reviewed? A page in the onboarding pack, a conversation with their manager, or something else?"},
+    {"n": 3, "ask": "Foremen pick up conduit and fittings on their own today, with no dollar limit. Is that fine as it is, or would you rather set a ceiling so everyone knows where the line sits?"},
+    {"n": 4, "ask": "We know of at least one time an authority line was crossed and had to be clarified after the fact. When the project managers and regional managers get walked through these limits, who should do that, when, and in what form? Right now nobody owns it."},
+    {"n": 5, "ask": "On RFIs and change requests, at what point do you want an estimator or a regional manager to step in rather than the PM handling it alone? Is there a moment, a dollar value, or a type of question that should trigger that?"},
+    {"n": 6, "ask": "We have the PM's change-order limit written as ten thousand dollars. Is that the final number, or did you want to think about it more?"},
+    {"n": 7, "ask": "For project tools above the thousand-dollar cap, we assumed the regional manager is the person who approves. Is that right, or does it go somewhere else?"},
+    {"n": 8, "ask": "Above a hundred thousand dollars the matrix says 'owner approval'. Who actually signs that? And is it the same person above the twenty-five thousand limit on cross-region transfers?"},
+    {"n": 9, "ask": "If someone thinks one of these limits should change, where should they raise it? The biweekly check-in, a leadership review, or straight to you?"}
+  ],
+  "GC-SOP-ESTIMATING-001": [
+    {"n": 1, "ask": "You mentioned 'Sweets' as one of the things that can sink a bid if it is missed. Can you walk us through what that is, and how you price it or zero it out when it comes up?"},
+    {"n": 2, "ask": "We wrote the safety-net check as kicking in at fifty thousand dollars. Does that feel like the right line, or would you rather every bid go through it regardless of size?"},
+    {"n": 3, "ask": "The checklist refers to a standard inclusions and exclusions sheet, the red-to-black one. Does that exist today in a form you use, or is it something that still needs to be written?"},
+    {"n": 4, "ask": "When does a second set of eyes on a bid stop being a nice-to-have and become a must? Is there a bid size where you would want peer review to be mandatory?"},
+    {"n": 5, "ask": "The target for this procedure is 'no catastrophic misses'. What dollar amount would you call catastrophic, so we can measure against something real?"},
+    {"n": 6, "ask": "Looking back over the last three years, which close calls or misses stick in your mind? Those are the ones that belong on the master list, and you are the one who remembers them."},
+    {"n": 7, "ask": "Doug, do you run this same list when you bid, or do you keep your own version? We want one list, not two."},
+    {"n": 8, "ask": "If an item is still flagged and unresolved when the bid is due, can it go out anyway, or should every flag be cleared first? What do you actually do today when that happens?"}
+  ],
+  "GC-SOP-ESTIMATING-002": [
+    {"n": 1, "ask": "When you say a bid is 'industrial' and needs Lance's eyes before pricing, what tells you that? It is judgment today. If you had to describe the signs to a new estimator, what would you say?"},
+    {"n": 2, "ask": "The spec scanner could stay an internal tool, or it could be something you offer to engineering firms like Stantec. Where is your head on that?"},
+    {"n": 3, "ask": "We listed eight kinds of hidden requirements the scanner looks for. Is that the full set, or are there others you carry in your head that we have not captured?"},
+    {"n": 4, "ask": "Same question as the safety-net check: fifty thousand as the threshold, or does every bid get the spec comb?"},
+    {"n": 5, "ask": "Bilingual labelling is on the list. How often does it actually come up in BC public specs? If it is rare, should it stay?"},
+    {"n": 6, "ask": "When the local authority has a variance, does it usually show up in the spec, or does it come to you verbally? If it is verbal, the comb will never find it, so we want to know how you hear about those."},
+    {"n": 7, "ask": "When you log what you flagged on a spec, what does that look like today? What columns, what naming, and where does the finished log end up?"},
+    {"n": 8, "ask": "Lance, when a bid comes to you for review, what are you actually checking, and how fast can Trevor expect it back? Pricing waits on you, so the turnaround matters."},
+    {"n": 9, "ask": "If Lance is away and an industrial bid needs review, who can stand in? Right now there is no second name on that gate."},
+    {"n": 10, "ask": "When you comb a spec by hand, is it a keyword search, or do you read the relevant divisions front to back? We want to describe what actually happens."}
+  ],
+  "GC-SOP-FIELD-001": [
+    {"n": 1, "ask": "The items on each phase checklist are our first draft from what you told us. Can you go through them with us and tell us which ones are the real ones, the things that cause a callback or a return trip if they are missed?"},
+    {"n": 2, "ask": "If we could only roll out one of the four phase checklists first, we think equipment install is the one that would help most. Do you agree, or would you start somewhere else?"},
+    {"n": 3, "ask": "We have day-one site recon as its own opening phase, and the mechanical room check riding along with equipment install. Does that match how you think about a job, or would you split it differently?"},
+    {"n": 4, "ask": "How does a foreman say 'this phase is done'? Is it a date on the calendar, the GC's inspection, or a sign-off they hand in? We need one clear trigger."},
+    {"n": 5, "ask": "On photo proof, how much is enough? A photo for every ticked item would be thorough but heavy. Would you rather limit it to the high-risk items?"},
+    {"n": 6, "ask": "Mike, which steps should have a reading written down, not just a tick? And beyond the 24 volt check, is there a tolerance table you would want the crews working from?"},
+    {"n": 7, "ask": "When a PM walks a phase and does not sign it off, what happens next? Who fixes what, how fast, and who checks again? That loop is not written anywhere yet."}
+  ],
+  "GC-SOP-FIELD-002": [
+    {"n": 1, "ask": "When a mechanical contractor cancels a startup late, how do you want to charge them back? A flat amount per cancellation, or an hourly rate for the window that was lost? And what should the standard amount be?"},
+    {"n": 2, "ask": "Lance, when should the engineer get booked for a startup? The moment the letter goes out, or only once the contractor has signed it? And should the Ops Tool do that booking automatically?"},
+    {"n": 3, "ask": "When a backcharge does happen, who actually invoices it? Tanya directly, or does the PM raise a change order first and it flows through from there?"},
+    {"n": 4, "ask": "Charles, you used a form letter like this at ESC. Can you tell us how it was worded, whether it charged per day or per cancellation or a share of the tech rate, and how contractors tended to react to it?"},
+    {"n": 5, "ask": "Not every startup needs a letter and an engineer on site. What makes one 'major' in your mind? Size of the equipment, the client, the risk if it goes wrong?"},
+    {"n": 6, "ask": "We have the foreman sending the letter. Does that hold when it is a mechanical contractor Genesis has not worked with before, or should the PM send that first one?"},
+    {"n": 7, "ask": "How much notice should a contractor have to give to cancel without a charge? Twenty-four hours, or forty-eight?"},
+    {"n": 8, "ask": "Would you want to see the first few of these letters before they go out, or have someone with a legal eye check them? Or is the template enough once it is set?"},
+    {"n": 9, "ask": "Who approves the letter before it goes? We assumed the PM once that seat is filled, and the regional manager in each office until then. Does that work?"}
+  ],
+  "GC-SOP-OFFICE-001": [
+    {"n": 1, "ask": "Tanya, what is the latest a foreman could get the crew's hours in at the end of the day and you would still be able to prep payroll the next morning without it hurting?"},
+    {"n": 2, "ask": "When a foreman misses the end-of-day push, what should happen? A reminder, a flag to the regional manager, a flag to you, or nothing the first time? We want to write down something you will actually back."},
+    {"n": 3, "ask": "If the foreman is off site or sick, who enters the crew's time that day? Someone needs to own it."},
+    {"n": 4, "ask": "When a journeyman gets borrowed by another crew for a day, whose foreman enters their hours? The one they started with, or the one they worked for?"},
+    {"n": 5, "ask": "If an apprentice works under two foremen in one day, should the entry be split between them, or does one foreman own the whole day?"},
+    {"n": 6, "ask": "Geofencing was a no, and we understand why. Would a simpler sign-in button on the tablet when the crew arrives on site be acceptable, or does that fall under the same concern?"},
+    {"n": 7, "ask": "When the hours someone claims are higher than the record, how much of a gap matters? Any difference at all, or is there a small tolerance? And if the regional manager is away, who sorts it out within the two days?"},
+    {"n": 8, "ask": "Trent reviews hours weekly today. Once the foreman is validating daily, does that weekly check stay as it is, get lighter, or go away? And who is accountable for the whole thing once it is settled?"},
+    {"n": 9, "ask": "Should hours be logged to the quarter hour or the half hour? It sounds small, but the step and the checklist both follow from it."},
+    {"n": 10, "ask": "The draft has apprentice hours prefilled from the foreman's entry, so the apprentice only confirms. Is that fine with the crew, and fine on the payroll side?"}
+  ],
+  "GC-SOP-OFFICE-002": [
+    {"n": 1, "ask": "Above what dollar value would you want to approve a change order yourself before it gets billed? Below that, the PM and Tanya just run it."},
+    {"n": 2, "ask": "At what size does a change order need the client's signature or a co-signed acknowledgment, as opposed to a verbal yes that we confirm by email?"},
+    {"n": 3, "ask": "The draft asks the PM to capture a change order within a day of hearing about it. What should happen when that slips? A reminder, a flag to the regional manager, or something with more weight?"},
+    {"n": 4, "ask": "Tanya, when a change order comes in, where does its value sit in the master billing sheet? Its own column, a line item, a sub-total? We want to describe your sheet as it really is."},
+    {"n": 5, "ask": "When a client will not acknowledge a change order, or just goes quiet, what is the right move? Hold the work, escalate, or bill it with written notice? What have you done in the past?"},
+    {"n": 6, "ask": "The master billing sheet stays the record until the Ops Tool takes over. With go-live now set for mid-January, when do you want the sheet formally retired?"},
+    {"n": 7, "ask": "The ten thousand dollar PM approval limit came up in July. We have treated it as settled. Is it?"},
+    {"n": 8, "ask": "We have the PM capturing the change order, the regional manager in each office accountable for it, and the lead estimator or regional managers reviewing anything above the limit. Does that match how you want it to work?"}
+  ],
+  "GC-SOP-OFFICE-003": [
+    {"n": 1, "ask": "The invoice matrix has a column called TCAPB and we are not sure what it stands for. Can you tell us, and which clients ask for it?"},
+    {"n": 2, "ask": "Is the thirty-day window on the WCB clearance letter the same for every client, or do some want it fresher or care less?"},
+    {"n": 3, "ask": "Where does the per-client requirements list actually live today, and who keeps it up to date? We want to point people at the real thing."},
+    {"n": 4, "ask": "Which client is the hardest to invoice? The one with the most fields, the longest CC list, or the oddest format. That client sets the ceiling for what the system has to handle."},
+    {"n": 5, "ask": "Which clients have a hard cutoff date, like the December tenth one, where missing it means waiting a month?"},
+    {"n": 6, "ask": "We guessed fifteen minutes per invoice once the matrix is in place. Is that close to real, or are we off?"},
+    {"n": 7, "ask": "Would you be able to share your current spreadsheet with us? Its real columns are what should go into the matrix, not our guess at them."},
+    {"n": 8, "ask": "When an invoice goes wrong, what is the mistake that worries you most? Wrong set of documents, a missed CC, or the wrong format? That tells us what the checklist should guard hardest."},
+    {"n": 9, "ask": "If Tanya is away for a week, who sends the invoices and compliance documents? Right now the answer is nobody, and we want to change that."}
+  ],
+  "GC-SOP-OFFICE-005": [
+    {"n": 1, "ask": "Once a job has a number, should a PM be able to raise their own purchase orders on service jobs? And if so, up to what amount before someone else looks at it?"},
+    {"n": 2, "ask": "Does a new job get set up when the purchase order arrives, or as soon as you hear the word 'awarded'? The kickoff procedure has the same question, so one answer settles both."},
+    {"n": 3, "ask": "How are job folders laid out and named today? It is not written down anywhere, and the setup step cannot run without it."},
+    {"n": 4, "ask": "The target says a job number the same day the award lands. Looking at your current load, is that realistic, or should it be next day?"},
+    {"n": 5, "ask": "We have the regional manager accountable for making sure the PM sends the job details over. That was our proposal, not something agreed. Does it sit right with you?"}
+  ],
+  "GC-SOP-OFFICE-009": [
+    {"n": 1, "ask": "How is overhead being split between the offices in QuickBooks now, and which classifications are you using? We know the August session started this. Where did it land?"},
+    {"n": 2, "ask": "The cost-centre split was due the end of September. When did it actually finish, or when will it? And until then, what does the monthly pack show?"},
+    {"n": 3, "ask": "Tanya carries a lot. Would part-time bookkeeping help, and if so, what would you hand off first?"},
+    {"n": 4, "ask": "If you picture the monthly pack landing on your desk, what is on page one? And what would you want to see in the quarterly view by office?"},
+    {"n": 5, "ask": "We set 'close by business day five' as the target. You know the real workload. Is that achievable, or should it be a different day?"}
+  ],
+  "GC-SOP-PM-001": [
+    {"n": 1, "ask": "From purchase order to field-ready, we wrote five to ten business days. Across both offices and across small and large jobs, does that hold, or does it slip on the big ones?"},
+    {"n": 2, "ask": "Lance does the first-pass drawing review for every job. When he is away, who does it? Nobody is named, and the jobs do not stop."},
+    {"n": 3, "ask": "What makes a job 'industrial' enough that Lance has to review it? If you can describe the signs, we can write them down for whoever comes next."},
+    {"n": 4, "ask": "When an RFI is still open and the crew is otherwise ready to go, do they go or do they wait? And who makes that call?"},
+    {"n": 5, "ask": "Lance is doing first-pass review for both regions while also running the Okanagan. Does that stay until there is a chief engineer seat, or should Vancouver take its own?"},
+    {"n": 6, "ask": "Between the two-week maximum and the field-ready gate, when should an estimator or a regional manager step into an RFI or change request? Is there a point where it stops being the PM's alone?"},
+    {"n": 7, "ask": "Lance, would it help to have one standard RFI template? And when you send one, should it go straight to the engineer or owner, or through the general contractor?"},
+    {"n": 8, "ask": "Someone needs to chase open RFIs every two weeks. Is that the project PM once that seat is filled, or does it stay with Lance?"},
+    {"n": 9, "ask": "Until the Ops Tool goes live, where does the RFI log for a project live? A spreadsheet, an email folder, someone's head?"}
+  ],
+  "GC-SOP-PM-002": [
+    {"n": 1, "ask": "What starts the kickoff clock? The purchase order, the signed contract, or the phone call that says you won?"},
+    {"n": 2, "ask": "When a job is handed from estimating to the project team, what has to be in the package? What does engineering need, what does Vancouver want that Kelowna might not, and does Trevor's handoff include his read of the spec and the RFIs, or just the priced sheet?"},
+    {"n": 3, "ask": "At the day seven to ten review, if RFIs are still unanswered, does the job proceed or hold, and whose call is it?"},
+    {"n": 4, "ask": "When you assign a foreman to a job, what are you weighing? Who is free, who has the right skills, who holds the right tickets? We want to capture how you actually decide."},
+    {"n": 5, "ask": "Lance, who should kick off the journeyman briefing before construction starts? The PM, the foreman, or the technologist?"},
+    {"n": 6, "ask": "If the estimating handoff package is incomplete at kickoff, does mobilization wait for it? And who decides that?"},
+    {"n": 7, "ask": "Ten business days from purchase order to field-ready. Is that real for both offices and for big jobs? When it is not, what gives?"},
+    {"n": 8, "ask": "Tanya issues the job number when the purchase order lands. Should she issue it earlier, on a verbal award? Same question as job setup."},
+    {"n": 9, "ask": "The engineering seat per office has moved around. Who holds it in Vancouver and Kelowna right now, and should the roles table list the PMs instead?"},
+    {"n": 10, "ask": "We have a target for 'cross-office completeness' but no way to score it. Would you want to define what complete means, or should we drop the target?"}
+  ],
+  "GC-SOP-PM-003": [
+    {"n": 1, "ask": "For progress billing, what are the phases of a job? Do they match the field checklist, recon then rough-in then equipment then finishing? And on a forty-floor tower, do you think by floor, by phase, or both?"},
+    {"n": 2, "ask": "When a job is set up, who decides how much each phase is worth as a share of the total? And how do they decide?"},
+    {"n": 3, "ask": "When material has been bought but not yet installed, how should it be valued on the invoice? At cost, cost plus, or the price on the supplier invoice?"},
+    {"n": 4, "ask": "When a PM walks a site and says a phase is forty percent done, is that a judgment call or is it measured against something? And does the walk in the last week of the month feed the entry by the tenth?"},
+    {"n": 5, "ask": "The ten percent builders' lien holdback is not in the procedure yet. How does it show up on a progress invoice today, and where does it sit on the master billing sheet?"},
+    {"n": 6, "ask": "Which clients have their own invoice deadlines, what are the dates, and how much lead time do you need from the PMs to make them?"},
+    {"n": 7, "ask": "Where does the master billing sheet live, what does it look like, and what is in it? And Derrick, what do you need from Trent's version that you do not get today?"},
+    {"n": 8, "ask": "When does the Vancouver billing calculation move from Trent to Derrick? We have the intent but not the date."},
+    {"n": 9, "ask": "The buffer numbers, eighty-five an hour actual against ninety-five bid, and twenty percent against twenty-eight to thirty-two, came from a July session. Can we confirm them before this circulates? And can you describe how the first invoice on a job is used to get the contract moving?"},
+    {"n": 10, "ask": "Once the PM seat is filled, who walks the site and enters the numbers in each office? Lance and Derrick are regional managers now, Charles is the PM candidate. And the approval row has no one accountable yet."},
+    {"n": 11, "ask": "Is a month-end reconciliation enough, or would a mid-month check catch things earlier?"}
+  ],
+  "GC-SOP-PM-008": [
+    {"n": 1, "ask": "Jake is the model for how a close-out walk should go, but he is not in the July role notes. Does he keep walking Kelowna closes, or does that sit with Lance as regional manager?"},
+    {"n": 2, "ask": "Is the regional manager the one who walks the close-out in both offices? Derrick in Vancouver, Lance in the Okanagan?"},
+    {"n": 3, "ask": "Once a crew says a job is done, how many days should pass before the walk happens? That number sets the step and the target."},
+    {"n": 4, "ask": "Before close-out passes, someone has to bring the drawings to as-built. Who owns that today?"},
+    {"n": 5, "ask": "On a small job run by a foreman alone, does the regional manager still walk it, or does the foreman's own sign-off stand?"}
+  ],
+  "GC-SOP-PM-010": [
+    {"n": 1, "ask": "Purchase orders above a certain amount get a second look from the regional manager. Is that five thousand or ten thousand? Until it is set, the procedure shows both."},
+    {"n": 2, "ask": "Should PMs be able to raise their own purchase orders on service jobs, and if so, in what system before the Ops Tool is live?"},
+    {"n": 3, "ask": "Kevin, when do you know it is time to reorder stock? It is verbal today. What are the levels you watch, and for which items?"},
+    {"n": 4, "ask": "Walk us through how suppliers get chosen. Honeywell through Canada Controls or York, Belimo direct, Serco or Provo depending on wire size. Who owns that choice now, and who tracks lead times? Nathan's role has changed since this was written."},
+    {"n": 5, "ask": "We have the regional manager accountable for PM purchases and foreman consumables in each office. Above the thousand-dollar tool cap, who does it go to? And when the procedure says 'management approval' above three hundred dollars, does that mean the regional manager or Trent?"}
+  ],
+  "GC-SOP-SAFETY-001": [
+    {"n": 1, "ask": "The safety representative seat is still open. Are you leaning toward someone internal or an outside hire, and when do you want it filled? Several accountabilities in this procedure wait on it."},
+    {"n": 2, "ask": "Do the panels Genesis services carry arc-flash labels? If not, how does a tech work out the boundary when they open one on site?"},
+    {"n": 3, "ask": "There is no lockout permit and no working-at-height permit today. When we build them, who signs them, and where should they live? The Ops Tool is one option."},
+    {"n": 4, "ask": "Three things in the procedure need a definition: what a 'backup tech' is, when a spotter is required, and the approved way to ground equipment. Can you give us the Genesis answer to each?"},
+    {"n": 5, "ask": "How should safety training be delivered, by whom, and how do you want completion tracked? This is due before Alberta bidding, so we want to get it moving."},
+    {"n": 6, "ask": "We have Honeywell panels at PPE category two and Niagara JACE at category one. Can you check those against the equipment Genesis actually works on before anyone trains to them?"},
+    {"n": 7, "ask": "The three safety checklists are built from CSA and WorkSafeBC baselines, not from Genesis practice. Can you go through them against real sites, tools and equipment before signing off?"},
+    {"n": 8, "ask": "The working-at-height section cites WorkSafeBC, but this procedure has to cover Alberta too. Can you confirm the Alberta OHS thresholds before bidding starts there?"}
+  ],
+  "GC-SOP-SERVICE-001": [
+    {"n": 1, "ask": "Now that Nathan is in the service seat, does he own this procedure?"},
+    {"n": 2, "ask": "When a tech finishes a service call, how should the client sign off? A signature, an email, a photo? And what happens when nobody from the client is on site?"},
+    {"n": 3, "ask": "If a tech skips the checklist and the client calls back, what should happen? We want something you will actually enforce."},
+    {"n": 4, "ask": "Hayden, Jack, how long should the pre-departure check take if it is done properly? We want a target that is real, not aspirational."},
+    {"n": 5, "ask": "Mike, what proves that something actually moved? For a fan, a valve, a damper. What do you look for?"},
+    {"n": 6, "ask": "At Gateway, a twelve-volt device ended up on a ten-volt output. Which step in this checklist would have caught that? That step becomes the one nobody skips."},
+    {"n": 7, "ask": "On a service call, should the tech meter every relay pair on site, or only the ones they touched?"},
+    {"n": 8, "ask": "For slow systems like boilers and hydronic loops, how long should a tech wait to see the setpoint respond before calling it good?"},
+    {"n": 9, "ask": "Same question as the safety procedure: what PPE category for Honeywell panels versus Niagara JACE?"},
+    {"n": 10, "ask": "We have Trent approving this procedure with Mike as the second approver on anything technical. Does that split work?"}
+  ],
+  "GC-SOP-SERVICE-002": [
+    {"n": 1, "ask": "For a non-emergency service call, what should the client be promised? Three business days, or a week? Whatever you say becomes the target."},
+    {"n": 2, "ask": "Who owns dispatch now, Nathan or the regional manager in each office?"},
+    {"n": 3, "ask": "After hours, how does a call come in, who decides what to do with it, and who carries the phone? None of that is written down."},
+    {"n": 4, "ask": "Until the Ops Tool is live, where are service tickets being logged?"},
+    {"n": 5, "ask": "When a service call needs to go up the chain, is it Nathan, then the regional manager, then Trent? Is that how it works today?"}
+  ],
+  "GC-SOP-SERVICE-004": [
+    {"n": 1, "ask": "Three months after a job closes, someone sits down with the client about the warranty period and what comes next. Who books that meeting, the PM who has the relationship, or Nathan who is trying to turn it into a service agreement?"},
+    {"n": 2, "ask": "Nathan, if you had an agenda for that meeting, what would be on it? We have a starting list and want to build the template from what you would actually say."},
+    {"n": 3, "ask": "Where is the warranty start date recorded today, and what reminds someone that three months have passed? The Ops Tool will do this eventually, but not yet."},
+    {"n": 4, "ask": "We have changed the owner of this meeting to Nathan plus the project PM, replacing the regional manager and foreman. Is that right?"}
+  ],
+  "GC-SOP-SERVICE-007": [
+    {"n": 1, "ask": "On a multi-year service contract, does the standard ten percent discount, and the extra five, apply to each year, or to the whole contract value?"},
+    {"n": 2, "ask": "Trinity Western and Pearson Farms are anchor clients. Do they get the standard rate card with no exceptions, or is there a standing arrangement we should write into the procedure so everyone knows?"},
+    {"n": 3, "ask": "Before the Ops Tool, where do service quotes get logged, and who owns that log?"}
+  ]
+}
